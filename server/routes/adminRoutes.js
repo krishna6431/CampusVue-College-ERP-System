@@ -14,10 +14,15 @@ const {
   getFaculty,
   getStudents,
   getSubjects,
+  seedDemo,
+  adminUpdatePassword,
 } = require("../controllers/adminController");
 
 router.post("/login", adminLogin);
-router.post("/addAdmin", addAdmin);
+router.post("/addAdmin", (req,res,next)=>{ const auth=req.headers.authorization; if(!auth) return addAdmin(req,res,next); passport.authenticate("jwt",{session:false})(req,res,()=>addAdmin(req,res,next)); });
+router.post("/register", addAdmin);
+router.post("/demo", seedDemo);
+router.post("/updatePassword", passport.authenticate("jwt",{session:false}), adminUpdatePassword);
 router.post(
   "/addFaculty",
   passport.authenticate("jwt", { session: false }),

@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate, Link } from 'react-router-dom'
 import { facultyLogin } from '../redux/actions/facultyAction'
 import { studentLogin } from '../redux/actions/studentAction'
+import axios from 'axios'
 
 
 const Container = styled.div`min-height:100vh;width:100%;box-sizing:border-box;padding:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 15% 10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(800px 500px at 90% 90%,rgba(168,85,247,.28),transparent 60%),linear-gradient(135deg,#020617,#0f172a 45%,#1e3a8a);`
@@ -107,6 +108,7 @@ const FacultyStudentLogin = () => {
 
     },[store.errorHelper,isAuthenticated])
 
+    const demoLogin = async () => { try{await axios.post('/api/admin/demo');}catch(e){} if(isStudentLogin) dispatch(studentLogin({registrationNumber:'STUDEMO2026',password:'Demo@123'})); else dispatch(facultyLogin({registrationNumber:'FACDEMO2026',password:'Demo@123'})); }
     const handleToggle = (e) => {
         e.preventDefault();
         setIsStudentLogin(prev => !prev);
@@ -156,7 +158,7 @@ const FacultyStudentLogin = () => {
                       </LoginBox>
                    )
                 }
-            </Right>
+            <p style={{textAlign:"center"}}><button type="button" onClick={demoLogin} style={{background:"transparent",border:"1px solid #38bdf8",color:"#7dd3fc",borderRadius:999,padding:"10px 18px",fontWeight:800,cursor:"pointer"}}>Demo Login</button></p><p style={{textAlign:"center"}}><a href="/register" style={{color:"#7dd3fc",fontWeight:700}}>New here? Register</a></p></Right>
         </Wrapper>
     </Container>
   )

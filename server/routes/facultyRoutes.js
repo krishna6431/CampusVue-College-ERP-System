@@ -14,9 +14,11 @@ const {
   postOTP,
   uploadMarks,
 } = require("../controllers/facultyController");
+const { addFaculty } = require("../controllers/adminController");
 
 //Auth and Profile
 router.post("/login", facultyLogin);
+router.post("/register", addFaculty);
 router.post("/forgotPassword", forgotPassword);
 router.post("/postOTP", postOTP);
 router.put(

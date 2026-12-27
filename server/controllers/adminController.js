@@ -22,6 +22,8 @@ dotenv.config();
 
 exports.addAdmin = async (req, res, next) => {
   try {
+    const existingAdmins = await Admin.countDocuments();
+    if (existingAdmins > 0 && !req.user) return res.status(403).json({success:false,message:"Admin registration is closed. Login as admin to add accounts."});
     const { errors, isValid } = validateAdminRegisterInput(req.body);
 
     if (!isValid) {
@@ -70,7 +72,7 @@ exports.addAdmin = async (req, res, next) => {
     }
 
     let hashedPassword;
-    hashedPassword = await bcrypt.hash("krishna", 10);
+    hashedPassword = await bcrypt.hash(req.body.password && req.body.password.length>=6 ? req.body.password : "CampusVue@123", 10);
 
     var date = new Date();
     const joiningYear = date.getFullYear();
@@ -96,24 +98,12 @@ exports.addAdmin = async (req, res, next) => {
     return res.status(200).json({
       success: true,
       message: "Admin registerd successfully",
-      response: newAdmin,
+      response: {registrationNumber:newAdmin.registrationNumber,email:newAdmin.email,name:newAdmin.name},
     });
   } catch (err) {
     return res.status(400).json({ success: false, message: err.message });
   }
 };
-
-// {
-// 	"name" : "krishna",
-// 	"email":"Coding@gmail.com",
-
-// 	"year" : "2021",
-// 	"fatherName" : "HNV",
-// 	"department" : "C.S.E",
-// 	"section" : "1",
-// 	"studentMobileNumber" : "8318578564",
-// 	"fatherMobileNumber" : "9415617994"
-// }
 
 exports.adminLogin = async (req, res, next) => {
   try {
@@ -214,7 +204,7 @@ exports.addStudent = async (req, res, next) => {
     }
 
     let hashedPassword;
-    hashedPassword = await bcrypt.hash("krishna", 10);
+    hashedPassword = await bcrypt.hash(req.body.password && req.body.password.length>=6 ? req.body.password : "CampusVue@123", 10);
     let date = new Date();
     const batch = date.getFullYear();
 
@@ -249,7 +239,7 @@ exports.addStudent = async (req, res, next) => {
       }
     }
     await newStudent.save();
-    res.status(200).json({ result: newStudent });
+    res.status(200).json({ success:true, result:{registrationNumber:newStudent.registrationNumber,email:newStudent.email,name:newStudent.name} });
   } catch (err) {
     console.log("Error in student registration", err.message);
   }
@@ -303,7 +293,7 @@ exports.addFaculty = async (req, res, next) => {
     }
 
     let hashedPassword;
-    hashedPassword = await bcrypt.hash("krishna", 10);
+    hashedPassword = await bcrypt.hash(req.body.password && req.body.password.length>=6 ? req.body.password : "CampusVue@123", 10);
     let date = new Date();
     const joiningYear = date.getFullYear();
     let components = ["FAC", joiningYear, departmentHelper, helper];
@@ -324,7 +314,7 @@ exports.addFaculty = async (req, res, next) => {
       joiningYear,
     });
     await newFaculty.save();
-    res.status(200).json({ result: newFaculty });
+    res.status(200).json({ success:true, result:{registrationNumber:newFaculty.registrationNumber,email:newFaculty.email,name:newFaculty.name} });
   } catch (err) {
     res
       .status(400)
@@ -446,4 +436,26 @@ exports.getSubjects = async (req, res, next) => {
   } catch (err) {
     console.log("Error in gettting all students", err.message);
   }
+};
+
+exports.seedDemo = async (req,res) => {
+  try {
+    const password = await bcrypt.hash("Demo@123",10);
+    const avatar={public_id:"demo",url:"https://www.gravatar.com/avatar/demo?s=200&d=mm"};
+    const upsert=async(Model,doc)=>{ let u=await Model.findOne({email:doc.email}); if(!u){u=await new Model(doc).save();} return u.registrationNumber; };
+    const admin=await upsert(Admin,{name:"Demo Admin",email:"demo.admin@campusvue.local",password,joiningYear:"2026",registrationNumber:"ADMDEMO2026",department:"C.S.E",avatar,contactNumber:9999999999});
+    const student=await upsert(Student,{name:"Demo Student",email:"demo.student@campusvue.local",password,year:1,fatherName:"Demo",registrationNumber:"STUDEMO2026",department:"C.S.E",section:"1",batch:"2026",avatar,studentMobileNumber:9999999998,fatherMobileNumber:9999999997});
+    const faculty=await upsert(Faculty,{name:"Demo Faculty",email:"demo.faculty@campusvue.local",password,designation:"Professor",department:"C.S.E",facultyMobileNumber:9999999996,avatar,registrationNumber:"FACDEMO2026",joiningYear:2026});
+    res.json({success:true,password:"Demo@123",admin,student,faculty});
+  } catch(err){ res.status(500).json({success:false,message:err.message}); }
+};
+exports.adminUpdatePassword = async (req,res) => {
+  try {
+    const {registrationNumber,oldPassword,newPassword,confirmNewPassword}=req.body;
+    if(!newPassword||newPassword.length<6||newPassword!==confirmNewPassword) return res.status(400).json({message:"Password mismatch or too short"});
+    const admin=await Admin.findOne({registrationNumber});
+    if(!admin||!(await bcrypt.compare(oldPassword,admin.password))) return res.status(400).json({message:"Wrong old password"});
+    admin.password=await bcrypt.hash(newPassword,10); await admin.save();
+    res.json({success:true,message:"Password updated successfully"});
+  } catch(err){ res.status(500).json({message:err.message}); }
 };

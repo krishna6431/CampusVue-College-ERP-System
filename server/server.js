@@ -8,9 +8,8 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 
 //config (this is important)
-dotenv.config({
-  path: "./config/config.env"
-});
+dotenv.config();
+dotenv.config({ path: "./config/config.env" });
 
 //Setup Middlewares
 const app = express();

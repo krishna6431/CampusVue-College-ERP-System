@@ -20,9 +20,11 @@ const {
   previousChats,
   updateProfile,
 } = require("../controllers/studentController");
+const { addStudent } = require("../controllers/adminController");
 
 //Auth and Profile Related
 router.post("/login", studentLogin);
+router.post("/register", addStudent);
 router.post("/forgotPassword", forgotPassword);
 router.post("/postOTP", postOTP);
 router.put(

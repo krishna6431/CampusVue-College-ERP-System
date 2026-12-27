@@ -37,6 +37,8 @@ import {
   ForgotPassword,
   Chat,
   StudentChats,
+  Register,
+  AdminUpdatePassword,
 } from "./pages";
 
 //Handle JWT Token
@@ -82,6 +84,8 @@ function App() {
         <Routes>
           <Route exact path="/" element={<FacultyStudentLogin />} />
           <Route exact path="/admin/login" element={<AdminLogin />} />
+          <Route exact path="/register" element={<Register />} />
+          <Route exact path="/admin/updatePassword" element={<AdminUpdatePassword />} />
           <Route exact path="/faculty" element={<FacultyDashboard />} />
           <Route exact path="/home" element={<StudentDashboard />} />
           <Route exact path="/admin" element={<AdminDashboard />} />
