@@ -91,7 +91,7 @@ const Chat = ({match}) => {
     const [messageArray, setMessageArray] = useState([])
     const [olderMessages, setOlderMessages] = useState([])
 
-    const socketUrl = "http://localhost:3000"
+    const socketUrl = "https://erp-backend-13gm.onrender.com"
 
     
     useEffect(() => {

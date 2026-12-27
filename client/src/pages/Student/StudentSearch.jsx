@@ -104,7 +104,7 @@ const StudentSearch = () => {
 
     const fetchStudents = async() => {
         try{
-            const {data} = await axios.post('http://localhost:3000/api/student/getAllStudents',{
+            const {data} = await axios.post('https://erp-backend-13gm.onrender.com/api/student/getAllStudents',{
                 department,year,section
             })
 
