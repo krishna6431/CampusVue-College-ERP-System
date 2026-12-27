@@ -1,12 +1,10 @@
 import React,{useEffect, useState} from 'react'
-import {CircularProgress} from '@material-ui/core'
 import styled from 'styled-components'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate, Link } from 'react-router-dom'
 import { facultyLogin } from '../redux/actions/facultyAction'
 import { studentLogin } from '../redux/actions/studentAction'
 
-import {useAlert} from 'react-alert'
 
 const Container = styled.div` 
 width:100vw;
@@ -96,7 +94,6 @@ const LoginInfo = styled.p`
 const FacultyStudentLogin = () => {
     const dispatch = useDispatch();
     const store = useSelector((state) => state)
-    const alert = useAlert();
     const {isAuthenticated} = useSelector((state) => state.student);
     const {isAuthenticated:facultyAuthenticated} = useSelector((state) => state.faculty)
 
@@ -105,10 +102,10 @@ const FacultyStudentLogin = () => {
     const [facultyPassword, setFacultyPassword] = useState('')
     const [studentRegNum, setStudentRegNum] = useState('')
     const [studentPassword, setStudentPassword] = useState('')
-    const [errors, setErrors] = useState({})
-    const [errorsHelper, setErrorsHelper] = useState({})
-    const [isFacultyLoading, setIsFacultyLoading] = useState(false)
-    const [isStudentLoading, setIsStudentLoading] = useState(false)
+    const [, setErrors] = useState({})
+    const [, setErrorsHelper] = useState({})
+    const [, setIsFacultyLoading] = useState(false)
+    const [, setIsStudentLoading] = useState(false)
     const [isStudentLogin,setIsStudentLogin] = useState(true);
 
     const navigate = useNavigate();
@@ -119,7 +116,7 @@ const FacultyStudentLogin = () => {
             navigate('/faculty')
             
         }
-    },[facultyAuthenticated])
+    },[facultyAuthenticated,navigate])
 
     useEffect(() => {
         if(isAuthenticated)
@@ -127,7 +124,7 @@ const FacultyStudentLogin = () => {
             navigate('/home')
            
         }
-    },[isAuthenticated])
+    },[isAuthenticated,navigate])
 
     useEffect(() => {
         if(store.error)

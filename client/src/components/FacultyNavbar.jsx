@@ -1,4 +1,4 @@
-import React, {useState,useEffect} from 'react'
+import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector} from 'react-redux'
 import {useAlert} from 'react-alert'
@@ -99,7 +99,7 @@ const FacultyNavbar = () => {
                  </Left>
                  <Right>
                  <MenuItem>
-                     {faculty && <img onClick={home} src={faculty.faculty.faculty.avatar.url} style={{height:"28px",width:"28px",borderRadius:"50%"}}/> }
+                     {faculty && <img alt="" onClick={home} src={faculty.faculty.faculty.avatar.url} style={{height:"28px",width:"28px",borderRadius:"50%"}}/> }
                      </MenuItem>
                      <MenuItem>
                        <Person onClick={updateProfile} style={{color:"#0077b6"}}/>

@@ -1,14 +1,13 @@
-import React,{useState,useEffect} from 'react'
-import {useSelector,useDispatch} from 'react-redux'
+import React,{useState} from 'react'
 import {DataGrid} from '@material-ui/data-grid'
-import {Link,useNavigate} from 'react-router-dom';
+import {Link} from 'react-router-dom';
 
 import axios from 'axios';
 
 import styled from 'styled-components'
 import StudentNavbar from '../../components/StudentNavbar'
 
-import {Person,CalendarToday,Search,Class,Explore} from '@material-ui/icons'
+import {Person,CalendarToday,Class,Explore} from '@material-ui/icons'
 
 const Container = styled.div` 
 width:100%;
@@ -93,8 +92,6 @@ const Button = styled.button`
 
 const StudentSearch = () => {
 
-    const student = useSelector((store) => store.student);
-    const navigate = useNavigate();
     
 
     const [department, setDepartment] = useState("")

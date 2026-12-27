@@ -35,7 +35,7 @@ const StudentSubjectList = () => {
 
     useEffect(() => {
        dispatch(getAllSubjects())
-    },[])
+    },[dispatch])
 
     const columns = [
         {field:"id",headerName:"Subject No.",flex:0.3},

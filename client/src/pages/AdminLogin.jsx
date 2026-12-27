@@ -1,8 +1,7 @@
 import React,{useEffect, useState} from 'react'
-import {CircularProgress} from '@material-ui/core'
 import styled from 'styled-components'
 import { useSelector, useDispatch } from 'react-redux'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { adminLogin } from '../redux/actions/adminAction'
 
 
@@ -81,15 +80,6 @@ color: white;
     cursor: pointer;
 `
 
-const LoginInfo = styled.p`
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    >a{
-        text-decoration:none;
-        color:tomato;
-    }
-`
 
 
 
@@ -100,9 +90,8 @@ const AdminLogin = () => {
 
     const [regNum,setRegNum] = useState("");
     const [password,setPassword] = useState("");
-    const [errors, setErrors] = useState({})
-    const [errorsHelper, setErrorsHelper] = useState({})
-    const [isLoading, setIsLoading] = useState(false)
+    const [, setErrors] = useState({})
+    const [, setIsLoading] = useState(false)
    
 
     const navigate = useNavigate();
@@ -113,7 +102,7 @@ const AdminLogin = () => {
             navigate('/admin')
             alert.success("Admin Login Successful");
         }
-    },[store.admin.isAuthenticated])
+    },[alert, navigate, store.admin.isAuthenticated])
 
     useEffect(() => {
         if(store.error)

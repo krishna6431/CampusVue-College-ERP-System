@@ -1,4 +1,4 @@
-import React, {useState,useEffect} from 'react'
+import React, {useEffect} from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector} from 'react-redux'
 import {useAlert} from 'react-alert'
@@ -75,31 +75,19 @@ border-radius: 50%;
 const StudentNavbar = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const [name,setName] = useState("");
     const alert = useAlert();
   
     const student = useSelector((store) => store.student)
     
     useEffect(() => {
-      if(student.student.student.name)
-      {
-        nameHandler();
-      }
-    },[student.student.student.name])
-
-    useEffect(() => {
       dispatch(newerChats(student.student.student.name));
       dispatch(previousChats(student.student.student.name));
-    },[student.newerChats.length])
+    },[dispatch, student.newerChats.length, student.student.student.name])
 
     const logoutHandler = () => {
       dispatch(studentLogout());
       navigate('/');
       alert.success("Student Logout Successful");
-    }
-
-    const nameHandler = () => {
-      setName(student.student.student.name)
     }
 
     const home = () => {
@@ -144,7 +132,7 @@ const StudentNavbar = () => {
                  </Left>
                  <Right>
                      <MenuItem>
-                     {student && <img onClick={home} src={student.student.student.avatar.url} style={{height:"28px",width:"28px",borderRadius:"50%"}}/> }
+                     {student && <img alt="" onClick={home} src={student.student.student.avatar.url} style={{height:"28px",width:"28px",borderRadius:"50%"}}/> }
                      </MenuItem>
                      <MenuItem>
                        <Person onClick={updateProfile} style={{color:"#0077b6"}}/>

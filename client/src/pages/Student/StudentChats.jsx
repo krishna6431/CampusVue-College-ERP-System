@@ -1,7 +1,7 @@
-import React,{useState,useEffect} from 'react'
-import {useSelector,useDispatch} from 'react-redux'
+import React from 'react'
+import {useSelector} from 'react-redux'
 import StudentNavbar from '../../components/StudentNavbar'
-import {Link,useNavigate} from 'react-router-dom'
+import {Link} from 'react-router-dom'
 
 import styled from 'styled-components'
 import {Message,Inbox} from '@material-ui/icons'
@@ -54,13 +54,6 @@ background-color:#0077b6;
 color:white;
 `
 
-const ChatImg = styled.img` 
-width:40px;
-height:40px;
-border-radius:50%;
-object-fit:cover;
-margin-right:20px;
-`
 const ChatName = styled.span` 
 font-weight: 500;
 `

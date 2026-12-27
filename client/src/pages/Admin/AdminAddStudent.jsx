@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import {useAlert} from 'react-alert'
@@ -84,17 +84,6 @@ const ProfilePhone = styled.div`
 }
 `
 
-const ProfileImage = styled.div` 
->img{
-    width:3vmax;
-    border-radius:100%;
-    margin:1vmax;
-}
->input{
-    display:flex;
-    padding:0%;
-}
-`
 const ProfileInput = styled.input` 
 padding:1vmax 4vmax;
 padding-right:1vmax;
@@ -132,7 +121,6 @@ const AdminAddStudent = () => {
     const [studentMobileNumber, setStudentMobileNumber] = useState('')
     const [fatherName, setFatherName] = useState('')
     const [fatherMobileNumber, setFatherMobileNumber] = useState('')
-    const [error, setError] = useState({})
 
     const formHandler = (e) => {
         e.preventDefault();

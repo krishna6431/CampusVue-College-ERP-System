@@ -1,4 +1,4 @@
-import { SET_STUDENT, SET_OTP, SET_FLAG } from "../actionTypes";
+import { SET_STUDENT, SET_FLAG } from "../actionTypes";
 
 import isEmpty from "../validation/is-empty";
 

@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from 'react'
+import React,{useState} from 'react'
 import { useDispatch,useSelector } from 'react-redux'
 import {useNavigate} from 'react-router-dom'
 import { useAlert } from 'react-alert'
@@ -48,13 +48,6 @@ height: 70%;
     display:flex;
     align-items:center;
     width:100%;
-}
-`
-const ProfileName = styled.div` 
->svg{
-    position:absolute;
-    transform:translateX(1vmax);
-    font-size:1.6vmax;
 }
 `
 const ProfileEmail = styled.div` 

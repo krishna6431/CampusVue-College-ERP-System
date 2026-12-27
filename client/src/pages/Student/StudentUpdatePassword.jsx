@@ -1,6 +1,6 @@
-import React,{useState,useEffect} from 'react'
+import React,{useState} from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import {useAlert} from 'react-alert'
 
 import StudentNavbar from '../../components/StudentNavbar'
@@ -82,7 +82,6 @@ width: 100%;
 
 const StudentUpdatePassword = () => {
     const student = useSelector((store) => store.student)
-    const store = useSelector((store) => store);
     const navigate = useNavigate('/');
     const dispatch = useDispatch();
     const alert = useAlert();
@@ -90,7 +89,6 @@ const StudentUpdatePassword = () => {
     const [oldPassword,setOldPassword] = useState("");
     const [newPassword,setNewPassword] = useState("");
     const [confirmNewPassword,setConfirmNewPassword] = useState("");
-    const [error, setError] = useState({})
 
     const formHandler = async(e) => {
         e.preventDefault();

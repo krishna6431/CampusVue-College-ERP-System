@@ -52,7 +52,7 @@ export const facultyLogin = (credentials) => {
 export const facultyUpdatePassword = (passwordData) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         "/api/faculty/updatePassword",
         passwordData
       );
@@ -84,7 +84,7 @@ export const getOTPFaculty = (email) => {
 export const submitOTPFaculty = (credentials) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post("/api/faculty/postOTP", credentials);
+      await axios.post("/api/faculty/postOTP", credentials);
       alert("Password Updated, kindly login with updated password");
     } catch (err) {
       dispatch({
@@ -124,7 +124,7 @@ const facultyUpdateProfileFlag = (data) => {
 export const facultyUpdate = (updatedData) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.put(
+      await axios.put(
         "/api/faculty/updateProfile",
         updatedData
       );

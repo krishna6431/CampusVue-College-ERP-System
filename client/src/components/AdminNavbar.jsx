@@ -1,6 +1,6 @@
-import React, {useState,useEffect} from 'react'
+import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector} from 'react-redux'
+import { useDispatch} from 'react-redux'
 
 import {PersonAdd,LibraryAdd, HowToReg,Person,ExitToApp,Group,LibraryBooks} from '@material-ui/icons'
 import styled from 'styled-components'
@@ -58,7 +58,6 @@ a{
 const AdminNavbar = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const [name,setName] = useState("");
 
     const logoutHandler = () => {
       dispatch(adminLogout());
@@ -66,9 +65,6 @@ const AdminNavbar = () => {
       navigate('/admin/login');
     }
 
-    const home = () => {
-      navigate('/admin')
-    }
 
     const AddStudent = () => {
       navigate('/admin/add/students')

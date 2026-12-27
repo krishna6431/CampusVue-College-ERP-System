@@ -135,8 +135,8 @@ const FacultyUploadMarks = () => {
     const [subjectCode, setSubjectCode] = useState("")
     const [totalMarks, setTotalMarks] = useState()
     const [exam ,setExam] = useState("")
-    const [error, setError] = useState({})
-    const [errorHelper, setErrorHelper] = useState({})
+    const [, setError] = useState({})
+    const [, setErrorHelper] = useState({})
     const [isFetchingStudents,setIsFetchingStudents] = useState(true);
 
     useEffect(() => {

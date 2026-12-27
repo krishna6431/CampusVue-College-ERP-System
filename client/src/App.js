@@ -1,5 +1,4 @@
 import React from "react";
-import { useSelector } from "react-redux";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import jwt_decode from "jwt-decode";
 import authToken from "./redux/utils/authToken";
@@ -9,7 +8,6 @@ import { setFacultyUser, facultyLogout } from "./redux/actions/facultyAction";
 import {
   setAdminUser,
   adminLogout,
-  adminGetAllStudent,
 } from "./redux/actions/adminAction";
 import { setStudentUser, studentLogout } from "./redux/actions/studentAction";
 
@@ -78,7 +76,6 @@ if (window.localStorage.facultyToken) {
 }
 
 function App() {
-  const store = useSelector((store) => store);
   return (
     <>
       <Router>

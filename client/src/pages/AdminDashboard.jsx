@@ -89,7 +89,7 @@ const AdminDashboard = () => {
     <Container>
       <Header>
           <h1>Admin Profile</h1>
-          <img src={admin.admin.avatar} />
+          <img alt="" src={admin.admin.avatar} />
           <h3>{admin.admin.name}</h3>
           <h3>{admin.admin.registrationNumber}</h3>
           <Link to="/admin">Welcome</Link>

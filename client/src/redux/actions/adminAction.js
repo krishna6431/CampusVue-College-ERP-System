@@ -100,7 +100,7 @@ export const adminGetAllSubjects = () => {
 export const adminAddFaculty = (facultyCredential) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         "/api/admin/addFaculty",
         facultyCredential
       );
@@ -117,7 +117,7 @@ export const adminAddFaculty = (facultyCredential) => {
 export const adminAddStudent = (studentCredential) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         "/api/admin/addStudent",
         studentCredential
       );
@@ -134,7 +134,7 @@ export const adminAddStudent = (studentCredential) => {
 export const adminAddSubject = (subjectCredential) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         "/api/admin/addSubject",
         subjectCredential
       );
@@ -152,7 +152,7 @@ export const adminAddSubject = (subjectCredential) => {
 export const adminAddAdmin = (adminCredentails) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         "/api/admin/addStudent",
         adminCredentails
       );

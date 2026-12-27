@@ -1,4 +1,4 @@
-import React,{useRef,useState,useEffect} from 'react'
+import React,{useState,useEffect} from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import {useAlert} from 'react-alert'
 
@@ -81,7 +81,6 @@ const Chat = ({match}) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const params = useParams();
-    const scrollRef = useRef();
     const alert = useAlert();
 
     const [room1, setRoom1] = useState("")
@@ -117,22 +116,22 @@ const Chat = ({match}) => {
         })
 
         socket.on('new Message',(data) => {
-            setMessageArray([...messageArray,data])
+            setMessageArray((prevMessageArray) => [...prevMessageArray,data])
         })
 
         return () => {
             socket.disconnect();
             socket.off();
         }
-    },[room1,room2])
+    },[dispatch,room1,room2])
 
     useEffect(() => {
         socket.on("new Message", (data) => {
             setOlderMessages(student.privateChat)
-            setMessageArray([...messageArray, data])
+            setMessageArray((prevMessageArray) => [...prevMessageArray, data])
         })
         
-    },[messageArray,olderMessages]);
+    },[messageArray,olderMessages,student.privateChat]);
 
     const formHandler = (e) => {
         e.preventDefault();

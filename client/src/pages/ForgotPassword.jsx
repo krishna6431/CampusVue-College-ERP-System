@@ -8,7 +8,7 @@ import { getOTPFaculty, submitOTPFaculty } from '../redux/actions/facultyAction'
 
 import styled from 'styled-components'
 
-import {Class,Face,MailOutline,Phone,PhoneIphone,SupervisorAccount,CalendarToday,} from '@material-ui/icons'
+import {MailOutline,Phone,SupervisorAccount,} from '@material-ui/icons'
 
 const Container = styled.div`
 width:100vw;
@@ -83,17 +83,6 @@ const ProfilePhone = styled.div`
 }
 `
 
-const ProfileImage = styled.div` 
->img{
-    width:3vmax;
-    border-radius:100%;
-    margin:1vmax;
-}
->input{
-    display:flex;
-    padding:0%;
-}
-`
 const ProfileInput = styled.input` 
 padding:1vmax 4vmax;
 padding-right:1vmax;
@@ -131,12 +120,11 @@ const ForgotPassword = () => {
     const [confirmNewPassword, setConfirmNewPassword] = useState("")
     
    
-    const [error, setErrors] = useState({})
     const [helper,setHelper] = useState(false);
 
     useEffect(() => {
       setUser(params.user);
-    },[user])
+    },[params.user])
 
 
     useEffect(() => {

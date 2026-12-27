@@ -5,7 +5,7 @@ import {DataGrid} from '@material-ui/data-grid'
 import styled from 'styled-components'
 import FacultyNavbar from '../../components/FacultyNavbar'
 
-import {Person,CalendarToday,Search,Class} from '@material-ui/icons'
+import {Person,CalendarToday,Class} from '@material-ui/icons'
 import {fetchStudents,markAttendance} from '../../redux/actions/facultyAction'
 import { useNavigate } from 'react-router-dom'
 import {useAlert} from 'react-alert'
@@ -109,11 +109,8 @@ const FacultyAttendance = () => {
     const [section, setSection] = useState("")
     const [subjectCode, setSubjectCode] = useState("")
     const [checkedValue, setCheckedValue] = useState([]);
-    const [students,setStudents] = useState([]);
-    const [error, setError] = useState({})
-    const [flag, setFlag] = useState(true)
+    const [, setError] = useState({})
     const [isLoading, setIsLoading] = useState(false)
-    const [isLoading2, setIsLoading2] = useState(false)
 
     const columns = [
         {field:"_id",headerName:"No.",flex:0.3},

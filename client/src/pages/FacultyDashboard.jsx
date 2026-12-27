@@ -87,7 +87,7 @@ const FacultyDashboard = () => {
             <Container>
               <Header>
                   <h1>Faculty Profile</h1>
-                  <img src={faculty.faculty.faculty.avatar.url} />
+                  <img alt="" src={faculty.faculty.faculty.avatar.url} />
                   <h3>{faculty.faculty.faculty.name}</h3>
                   <h3>{faculty.faculty.faculty.registrationNumber}</h3>
                   <Link to="/faculty/update">Update Profile</Link>

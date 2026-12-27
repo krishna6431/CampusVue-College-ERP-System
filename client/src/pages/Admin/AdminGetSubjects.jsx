@@ -85,7 +85,6 @@ const AdminGetSubjects = () => {
 
     const [department, setDepartment] = useState('')
     const [year, setYear] = useState('')
-    const [error, setError] = useState({})
     const [isLoading, setIsLoading] = useState(false)
 
     const navigate = useNavigate();

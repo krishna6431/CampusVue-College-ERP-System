@@ -5,8 +5,6 @@ import {
   SET_STUDENT,
   SET_ERRORS_HELPER,
   SET_ERRORS,
-  STUDENT_UPDATE_PASSWORD,
-  SET_OTP,
   SET_FLAG,
 } from "../actionTypes";
 
@@ -113,7 +111,7 @@ export const studentLogin = (studentCredentials) => {
 export const studentUpdatePassword = (passwordData) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         "/api/student/updatePassword",
         passwordData
       );
@@ -170,7 +168,7 @@ export const getOTPStudent = (email) => {
 export const submitOTPStudent = (credentials) => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.post("/api/student/postOTP", credentials);
+      await axios.post("/api/student/postOTP", credentials);
       alert("Password updated. Please login again");
     } catch (err) {
       dispatch({
@@ -184,7 +182,7 @@ export const submitOTPStudent = (credentials) => {
 export const sendMessage = (room, messageObj) => {
   return async () => {
     try {
-      const { data } = await axios.post(
+      await axios.post(
         `/api/student/chat/${room}`,
         messageObj
       );
@@ -251,7 +249,7 @@ export const studentUpdate = (updatedData) => {
         },
       };
 
-      const { data } = await axios.put(
+      await axios.put(
         `/api/student/updateProfile`,
         updatedData,
         config

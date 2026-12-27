@@ -40,7 +40,7 @@ color:white;
 max-width:300px;
 `
 
-export default function({message,own}){
+export default function Message({message,own}){
     const MessageFriend = () => {
         return(
             <MessageReceived>

@@ -89,7 +89,7 @@ const StudentDetails = () => {
         setRegistrationNumber(params.registrationNumber);
         console.log(registrationNumber);
         dispatch(getStudentByRegNum(registrationNumber));
-    },[registrationNumber])
+    },[dispatch,params.registrationNumber,registrationNumber])
 
   return (
     <>
@@ -102,7 +102,7 @@ const StudentDetails = () => {
     <Container>
       <Header>
           <h1>Student Profile</h1>
-          <img src={student.regNumStudent?.avatar?.url} />
+          <img alt="" src={student.regNumStudent?.avatar?.url} />
           <h3>{student.regNumStudent?.name}</h3>
           <h3>{registrationNumber}</h3>
           <Link to={`/chat/${student.student.student.registrationNumber}.${registrationNumber}`}>Message</Link>
