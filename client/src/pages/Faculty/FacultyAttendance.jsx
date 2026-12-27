@@ -13,7 +13,7 @@ import {useAlert} from 'react-alert'
 const Container = styled.div` 
 width:100%;
 box-sizing:border-box;
-background-color: rgb(255, 255, 255);
+background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 display:flex;
 flex-direction:column;
 border-left: 1px solid rgba(0, 0, 0, 0.158);
@@ -23,11 +23,11 @@ const Heading = styled.h1`
 font:400 2rem;
 padding:0.5vmax; 
 box-sizing:border-box;
-color:#0077b6;
+color:#38bdf8;
 transition: all 0.5s;
 margin: 2rem;
 text-align: center;
-border-bottom:1px solid #0077b6;
+border-bottom:1px solid #38bdf8;
 `
 const Form = styled.form` 
 width:100%;
@@ -36,7 +36,7 @@ flex-direction: column;
 align-items: center;
 margin: auto;
 padding: 3vmax;
-background-color: white;
+background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 `
 
 const FormItemContainer  = styled.div` 
@@ -72,14 +72,14 @@ margin: 2rem;
     position:absolute;
     transform:translateX(1vmax);
     font-size:1.6vmax; 
-    color:rgba(0,0,0,0.623)
+    color:#cbd5e1
 }
 `
 
 const Button = styled.button` 
     border-radius: 10px;
     border:none;
-    background-color: #0077b6;
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
     font: 400 1vmax;
     color: white;
     text-decoration: none;

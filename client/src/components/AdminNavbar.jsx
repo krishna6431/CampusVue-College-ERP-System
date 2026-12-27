@@ -7,52 +7,17 @@ import styled from 'styled-components'
 
 import {adminLogout} from '../redux/actions/adminAction'
 
-const Container = styled.div`
- width:100vw;
- display:flex;
- border-bottom:0.5px solid #0077b6;
-`
+const Container = styled.div`position:sticky;top:0;z-index:100;width:100%;display:flex;background:rgba(2,6,23,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(148,163,184,.22);`
 
-const Wrapper = styled.div`
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:10px 20px;
-background-color:white;
-width:100%;
-`
+const Wrapper = styled.div`display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;width:100%;box-sizing:border-box;flex-wrap:wrap;`
 
-const Left = styled.div` 
-flex:1;
-display:flex;
-align-items:center;
->a{
-  text-decoration:none;
-}
-`
+const Left = styled.div`display:flex;align-items:center;>a{text-decoration:none}`
 
-const Logo = styled.h1`
-font-weight:bold;
-color:#0077b6;
-cursor:pointer;
-`
+const Logo = styled.h1`font-size:24px;font-weight:900;letter-spacing:-.02em;margin:0;cursor:pointer;background:linear-gradient(90deg,#fff,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;`
 
-const Right = styled.div`
-flex:1;
-display: flex;
-align-items: center;
-justify-content: flex-end;
-`
+const Right = styled.div`display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;@media(max-width:760px){width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}`
 
-const MenuItem = styled.div` 
-font-size:14px;
-cursor:pointer;
-margin-left:25px;
-a{
-    text-decoration:none;
-    color:white;
-}
-`
+const MenuItem = styled.div`font-size:14px;cursor:pointer;padding:8px 10px;border-radius:999px;color:#cbd5e1;position:relative;white-space:nowrap;transition:.2s;&:hover{background:rgba(56,189,248,.16);color:#fff}a{text-decoration:none;color:#fff}svg{vertical-align:middle}`
 
 
 const AdminNavbar = () => {
@@ -103,25 +68,25 @@ const AdminNavbar = () => {
                  </Left>
                  <Right>
                      <MenuItem onClick={AddStudent}>
-                       <PersonAdd style={{color:"#0077b6"}}/>
+                       <PersonAdd style={{color:"#38bdf8"}}/>
                      </MenuItem>
                      <MenuItem onClick={AddFaculty}>
-                       <HowToReg style={{color:"#0077b6"}}/>
+                       <HowToReg style={{color:"#38bdf8"}}/>
                      </MenuItem>
                      <MenuItem onClick={AddSubject}>
-                       <LibraryAdd style={{color:"#0077b6"}}/>
+                       <LibraryAdd style={{color:"#38bdf8"}}/>
                      </MenuItem>
                      <MenuItem onClick={GetStudent}>
-                       <Person style={{color:"#0077b6"}}/>
+                       <Person style={{color:"#38bdf8"}}/>
                      </MenuItem>
                      <MenuItem onClick={GetFaculty}>
-                       <Group style={{color:"#0077b6"}}/>
+                       <Group style={{color:"#38bdf8"}}/>
                      </MenuItem>
                      <MenuItem onClick={GetSubject}>
-                       <LibraryBooks style={{color:"#0077b6"}}/>
+                       <LibraryBooks style={{color:"#38bdf8"}}/>
                      </MenuItem>
                      <MenuItem onClick={logoutHandler}>
-                       <ExitToApp style={{color:"#0077b6"}}/>
+                       <ExitToApp style={{color:"#38bdf8"}}/>
                      </MenuItem>
                  </Right>
              </Wrapper>

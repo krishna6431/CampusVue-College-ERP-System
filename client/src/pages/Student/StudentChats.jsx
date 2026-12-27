@@ -25,7 +25,7 @@ const Header = styled.h1`
 font:400 2rem;
 padding:0.5vmax;
 box-sizing:border-box;
-color:#0077b6;
+color:#38bdf8;
 transition: all 0.5s;
 margin: 2rem;
 text-align: center;
@@ -40,7 +40,7 @@ width:50%;
   padding: 10px;
   cursor: pointer;
   margin-top: 10px;
-  border-bottom: 1px solid #0077b6;
+  border-bottom: 1px solid #38bdf8;
 `
 
 const ChatButton = styled.button` 
@@ -50,7 +50,7 @@ height:40px;
 border:none;
 border-radius:5px;
 cursor:pointer;
-background-color:#0077b6;
+background:linear-gradient(90deg,#2563eb,#06b6d4);
 color:white;
 `
 
@@ -73,7 +73,7 @@ const StudentChats = () => {
                   {
                       student.newerChats.map((res,index) => (
                           <ChatContainer key={index}>
-                              <Message style={{height:"40px",width:"40px",color:"#0077b6",marginRight:"20px"}}/>
+                              <Message style={{height:"40px",width:"40px",color:"#38bdf8",marginRight:"20px"}}/>
                               <ChatName>{res.senderName}</ChatName>
                               <Link to ={`/chat/${res.receiverRegistrationNumber}.${res.senderRegistrationNumber}`}>
                                <ChatButton>Chat</ChatButton>
@@ -85,7 +85,7 @@ const StudentChats = () => {
                   {
 student.previousChats.map((res,index) => (
     <ChatContainer key={index}>
-        <Inbox style={{height:"40px",width:"40px",color:"#0077b6",marginRight:"20px"}}/>
+        <Inbox style={{height:"40px",width:"40px",color:"#38bdf8",marginRight:"20px"}}/>
         <ChatName>{res.receiverName}</ChatName>
         <Link to ={`/chat/${res.senderRegistrationNumber}.${res.receiverRegistrationNumber}`}>
             <ChatButton>Chat</ChatButton>

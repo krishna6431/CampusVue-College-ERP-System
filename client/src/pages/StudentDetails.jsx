@@ -12,7 +12,7 @@ display:flex;
 height:100vh;
 width:100vw;
 max-width:100%;
-background-color:white;
+background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 `
 
 const Header = styled.div` 
@@ -25,7 +25,7 @@ justify-content: center;
 align-items: center;
 >h1{
     font:500 2.2vmax;
-    color:#0077b6;
+    color:#38bdf8;
     transform:translateX(-10vmax) translateY(-2vmax)
 }
 >img{
@@ -36,7 +36,7 @@ align-items: center;
 }
 >a{
     border-radius: 10px;
-    background-color: #0077b6;
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
     font: 400 1vmax;
     color: white;
     text-decoration: none;
@@ -63,14 +63,14 @@ justify-content:space-evenly;
 align-items:center;
 padding:1.5vmax;
 box-sizing:border-box;
-border-bottom:0.5px solid #0077b6;
+border-bottom:0.5px solid #38bdf8;
 >h4{
-    color:#0077b6;
+    color:#38bdf8;
     font:400 1.2vmax;
     text-align:center;
 };
 >p{
-    color:black;
+    color:#e2e8f0;
     font:400 1vmax;
     margin:0.2vmax;
 }

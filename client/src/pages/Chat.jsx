@@ -22,7 +22,7 @@ display:flex;
 width:100%;
 align-items:center;
 justify-content:center;
-background-color:lightgrey;
+background:rgba(148,163,184,.25);
 `
 
 const Wrapper = styled.div` 
@@ -33,7 +33,7 @@ flex-direction: column;
   justify-content: space-between;
   width:80%;
   border-radius:10px;
-  background-color:white;
+  background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 `
 
 const ChatMessages = styled.div`
@@ -60,7 +60,7 @@ height:40px;
 border:none;
 border-radius:5px;
 cursor:pointer;
-background-color:#0077b6;
+background:linear-gradient(90deg,#2563eb,#06b6d4);
 color:white;
 `
 

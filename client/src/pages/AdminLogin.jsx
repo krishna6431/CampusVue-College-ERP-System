@@ -7,78 +7,21 @@ import { adminLogin } from '../redux/actions/adminAction'
 
 import {useAlert} from 'react-alert'
 
-const Container = styled.div` 
-width:100vw;
-height:100vh;
-background:linear-gradient(75deg,#0077b6 50%,#ffffff 50%);
-display:flex;
-align-items: center;
-justify-content: center;
-`
+const Container = styled.div`min-height:100vh;width:100%;box-sizing:border-box;padding:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 15% 10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(800px 500px at 90% 90%,rgba(168,85,247,.28),transparent 60%),linear-gradient(135deg,#020617,#0f172a 45%,#1e3a8a);`
 
-const Wrapper = styled.div` 
-width: 80%;
-height: 70%;
-display: flex;
-background-color:white;
-border-radius:10px;
-color:#0077b6;
-`
-const Left = styled.div` 
-flex:0.6;
-display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-left:10px;
-`
+const Wrapper = styled.div`width:min(1040px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:rgba(15,23,42,.66);backdrop-filter:blur(20px);border:1px solid rgba(148,163,184,.25);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;color:#e2e8f0;@media(max-width:760px){grid-template-columns:1fr}`
+const Left = styled.div`display:flex;flex-direction:column;justify-content:center;gap:14px;padding:48px;background:linear-gradient(160deg,rgba(37,99,235,.35),rgba(6,182,212,.12));@media(max-width:760px){padding:28px 24px 8px;text-align:center}`
 
-const Logo = styled.h3`
-font-size: 50px;
-font-weight: 800;
-color: #0077b6;
-margin-bottom: 10px;
-`
+const Logo = styled.h3`font-size:clamp(38px,6vw,60px);font-weight:900;letter-spacing:-.03em;margin:0;background:linear-gradient(90deg,#fff,#7dd3fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;`
 
-const Desc = styled.span` 
-font-size:24px; 
-`
+const Desc = styled.span`font-size:clamp(16px,2.4vw,22px);line-height:1.5;color:#cbd5e1;`
 
-const Right = styled.div`
-  flex: 0.4;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-right:10px;
-`
+const Right = styled.div`display:flex;flex-direction:column;justify-content:center;padding:36px;@media(max-width:760px){padding:20px 24px 28px}`
 
-const LoginBox = styled.form` 
-height:300px;
-padding:20px;
-border-radius: 10px;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-`
-const LoginInput = styled.input`
-height: 50px;
-border-radius: 10px;
-border: 1px solid #0077b6;
-font-size: 18px;
-padding-left: 20px;
-:focus{
-    outline: 1px solid #03045e;
-}`
+const LoginBox = styled.form`display:flex;flex-direction:column;gap:16px;padding:8px;`
+const LoginInput = styled.input`height:54px;box-sizing:border-box;width:100%;border-radius:14px;border:1px solid rgba(148,163,184,.35);background:rgba(2,6,23,.55);color:#f8fafc;font-size:16px;padding:0 18px;outline:none;transition:.2s;&::placeholder{color:#94a3b8}&:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}`
 
-const LoginButton = styled.button`
-height:50px;
-border-radius:10px;
-border:none;
-background-color: #0077b6;
-color: white;
-    font-size: 20px;
-    font-weight: 500;
-    cursor: pointer;
-`
+const LoginButton = styled.button`height:54px;border-radius:14px;border:none;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(37,99,235,.4);transition:.2s;&:hover{transform:translateY(-1px);filter:brightness(1.1)}`
 
 
 

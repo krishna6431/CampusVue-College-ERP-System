@@ -10,7 +10,7 @@ import {getAllSubjects} from '../../redux/actions/studentAction'
 const Container = styled.div` 
 width:100%;
 box-sizing:border-box;
-background-color: rgb(255, 255, 255);
+background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 display:flex;
 flex-direction:column;
 border-left: 1px solid rgba(0, 0, 0, 0.158);
@@ -21,7 +21,7 @@ const Header = styled.h1`
 font:400 2rem;
 padding:0.5vmax;
 box-sizing:border-box;
-color:#0077b6;
+color:#38bdf8;
 transition: all 0.5s;
 margin: 2rem;
 text-align: center;

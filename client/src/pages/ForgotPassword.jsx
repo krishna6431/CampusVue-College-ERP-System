@@ -10,32 +10,11 @@ import styled from 'styled-components'
 
 import {MailOutline,Phone,SupervisorAccount,} from '@material-ui/icons'
 
-const Container = styled.div`
-width:100vw;
-height:100vh;
-max-width:100%;
-display:flex;
-justify-content:center;
-align-items: center;
-background-color:rgb(231,231,231);
-`
+const Container = styled.div`min-height:100vh;width:100%;box-sizing:border-box;padding:24px;display:flex;justify-content:center;align-items:center;background:radial-gradient(800px 500px at 20% 10%,rgba(56,189,248,.3),transparent 60%),linear-gradient(135deg,#020617,#1e3a8a);`
 
-const ProfileBox = styled.div` 
-background-color:white;
-width:25vw;
-height:70vh;
-box-sizing:border-box;
-`
+const ProfileBox = styled.div`background:rgba(15,23,42,.72);backdrop-filter:blur(20px);border:1px solid rgba(148,163,184,.25);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5);width:min(460px,100%);box-sizing:border-box;padding:12px 8px;color:#e2e8f0;`
 
-const ProfileHeader = styled.h1` 
-text-align:center;
-color:#0077b6;
-font:400 1.3vmax;
-padding:1.3vmax;
-border-bottom:1px solid #0077b6;
-width:50%;
-margin:auto;
-`
+const ProfileHeader = styled.h1`text-align:center;color:#f8fafc;font-size:26px;font-weight:900;padding:20px;border-bottom:1px solid rgba(148,163,184,.2);margin:0;`
 
 const ProfileForm = styled.form` 
 display:flex;
@@ -88,14 +67,14 @@ padding:1vmax 4vmax;
 padding-right:1vmax;
 width:100%;
 box-sizing:border-box;
-border:1px solid #0077b6;
+border:1px solid #38bdf8;
 border-radius:4px;
 font:300 0.9vmax;
 outline:none;
 `
 const ProfileButton = styled.button` 
 border:none;
-background-color: #0077b6;
+background:linear-gradient(90deg,#2563eb,#06b6d4);
 color:white;
 font:300 0.9vmax;
 width: 100%;

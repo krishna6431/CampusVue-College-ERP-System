@@ -16,11 +16,11 @@ max-width:100%;
 display:flex;
 justify-content:center;
 align-items: center;
-background-color:rgb(231,231,231);
+background:transparent;
 `
 
 const ProfileBox = styled.div` 
-background-color:white;
+background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 width:25vw;
 height:70vh;
 box-sizing:border-box;
@@ -28,10 +28,10 @@ box-sizing:border-box;
 
 const ProfileHeader = styled.h1` 
 text-align:center;
-color:#0077b6;
+color:#38bdf8;
 font:400 1.3vmax;
 padding:1.3vmax;
-border-bottom:1px solid #0077b6;
+border-bottom:1px solid #38bdf8;
 width:50%;
 margin:auto;
 `
@@ -87,14 +87,14 @@ padding:1vmax 4vmax;
 padding-right:1vmax;
 width:100%;
 box-sizing:border-box;
-border:1px solid #0077b6;
+border:1px solid #38bdf8;
 border-radius:4px;
 font:300 0.9vmax;
 outline:none;
 `
 const ProfileButton = styled.button` 
 border:none;
-background-color: #0077b6;
+background:linear-gradient(90deg,#2563eb,#06b6d4);
 color:white;
 font:300 0.9vmax;
 width: 100%;

@@ -4,7 +4,7 @@ import styled,{keyframes} from 'styled-components'
 const Wrapper = styled.div`
 width:100vw;
 height:100vh;
-background-color:white;
+background:rgba(15,23,42,.78);backdrop-filter:blur(16px);color:#e2e8f0;
 display:grid;
 place-items:center;
 max-width:100%

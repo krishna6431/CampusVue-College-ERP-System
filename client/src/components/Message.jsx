@@ -27,7 +27,7 @@ margin-top: 10px;
 const MessageText = styled.p` 
 padding:10px;
 border-radius:20px;
-background-color:#0077b6;
+background:linear-gradient(90deg,#2563eb,#06b6d4);
 color:white;
 max-width:300px;
 `
@@ -35,7 +35,7 @@ max-width:300px;
 const MessageSentText = styled.p`
 padding:10px;
 border-radius:20px;
-background-color:tomato;
+background:linear-gradient(90deg,#f43f5e,#fb7185);
 color:white;
 max-width:300px;
 `
