@@ -10,7 +10,7 @@ dotenv.config();
 
 const opts = {};
 opts.jwtFromRequest = ExtractJwt.fromAuthHeaderAsBearerToken();
-opts.secretOrKey = "mr_krishna_jwt_secret";
+opts.secretOrKey = process.env.JWT_SECRET;
 
 module.exports = (passport) => {
   passport.use(

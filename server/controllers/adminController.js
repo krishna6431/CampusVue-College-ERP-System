@@ -106,7 +106,7 @@ exports.addAdmin = async (req, res, next) => {
 // {
 // 	"name" : "krishna",
 // 	"email":"Coding@gmail.com",
-// 	"password" : "krishna",
+
 // 	"year" : "2021",
 // 	"fatherName" : "HNV",
 // 	"department" : "C.S.E",
