@@ -17,3 +17,10 @@ body{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#0ea5e9);min-height:1
 .MuiAppBar-root{background:rgba(15,23,42,.92)!important;backdrop-filter:blur(14px)}
 img{max-width:100%}
 @media(max-width:760px){body{font-size:15px}.MuiPaper-root{margin:12px!important}.MuiButton-root{width:100%}}
+.MuiTypography-h4,.MuiTypography-h5{font-weight:800!important;letter-spacing:-.02em}
+.MuiCard-root{border-radius:18px!important}
+a{color:#38bdf8}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.MuiTable-root{background:#fff;border-radius:14px;overflow:hidden}
+.MuiDrawer-paper{background:#0f172a!important;color:#e2e8f0!important}
+.MuiListItem-root:hover{background:rgba(56,189,248,.14)!important}
