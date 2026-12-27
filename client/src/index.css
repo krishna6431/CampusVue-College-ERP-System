@@ -21,3 +21,6 @@ img{max-width:100%}
 .MuiCard-root{border-radius:18px!important}
 a{color:#38bdf8}
 :focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.MuiTable-root{background:#fff;border-radius:14px;overflow:hidden}
+.MuiDrawer-paper{background:#0f172a!important;color:#e2e8f0!important}
+.MuiListItem-root:hover{background:rgba(56,189,248,.14)!important}
