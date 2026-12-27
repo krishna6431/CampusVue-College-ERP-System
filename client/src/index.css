@@ -8,3 +8,12 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+:root{--cv-bg:#0f172a;--cv-card:rgba(255,255,255,.96);--cv-accent:#2563eb;--cv-radius:18px}
+body{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#0ea5e9);min-height:100vh;font-family:Inter,Roboto,system-ui,sans-serif}
+.MuiPaper-root{border-radius:var(--cv-radius)!important;box-shadow:0 20px 50px rgba(2,6,23,.35)!important}
+.MuiButton-root{border-radius:999px!important;text-transform:none!important;font-weight:700!important;padding:10px 22px!important}
+.MuiButton-containedPrimary{background:linear-gradient(90deg,#2563eb,#0ea5e9)!important}
+.MuiTextField-root,.MuiFormControl-root{background:#fff;border-radius:12px}
+.MuiAppBar-root{background:rgba(15,23,42,.92)!important;backdrop-filter:blur(14px)}
+img{max-width:100%}
+@media(max-width:760px){body{font-size:15px}.MuiPaper-root{margin:12px!important}.MuiButton-root{width:100%}}
