@@ -108,7 +108,8 @@ const FacultyStudentLogin = () => {
 
     },[store.errorHelper,isAuthenticated])
 
-    const demoLogin = async () => { try{await axios.post('/api/admin/demo');}catch(e){} if(isStudentLogin) dispatch(studentLogin({registrationNumber:'STUDEMO2026',password:'Demo@123'})); else dispatch(facultyLogin({registrationNumber:'FACDEMO2026',password:'Demo@123'})); }
+    const [demoMsg,setDemoMsg] = useState('')
+    const demoLogin = async () => { setDemoMsg('Connecting to demo account...'); try{ const {data}=await axios.post('/api/admin/demo'); const id=isStudentLogin?data.student:data.faculty; if(isStudentLogin) dispatch(studentLogin({registrationNumber:id,password:data.password})); else dispatch(facultyLogin({registrationNumber:id,password:data.password})); }catch(e){ setDemoMsg('Demo login failed: '+(e.response?.data?.message||e.message||'backend unreachable')); } }
     const handleToggle = (e) => {
         e.preventDefault();
         setIsStudentLogin(prev => !prev);
@@ -158,7 +159,7 @@ const FacultyStudentLogin = () => {
                       </LoginBox>
                    )
                 }
-            <p style={{textAlign:"center"}}><button type="button" onClick={demoLogin} style={{background:"transparent",border:"1px solid #38bdf8",color:"#7dd3fc",borderRadius:999,padding:"10px 18px",fontWeight:800,cursor:"pointer"}}>Demo Login</button></p><p style={{textAlign:"center"}}><a href="/register" style={{color:"#7dd3fc",fontWeight:700}}>New here? Register</a></p></Right>
+            <p style={{textAlign:"center"}}><button type="button" onClick={demoLogin} style={{background:"transparent",border:"1px solid #38bdf8",color:"#7dd3fc",borderRadius:999,padding:"10px 18px",fontWeight:800,cursor:"pointer"}}>Demo Login</button>{demoMsg&&<span style={{display:"block",marginTop:10,color:"#fda4af",fontSize:14}}>{demoMsg}</span>}</p><p style={{textAlign:"center"}}><a href="/register" style={{color:"#7dd3fc",fontWeight:700}}>New here? Register</a></p></Right>
         </Wrapper>
     </Container>
   )

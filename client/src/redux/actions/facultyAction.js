@@ -43,7 +43,7 @@ export const facultyLogin = (credentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -60,7 +60,7 @@ export const facultyUpdatePassword = (passwordData) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -75,7 +75,7 @@ export const getOTPFaculty = (email) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -89,7 +89,7 @@ export const submitOTPFaculty = (credentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -108,7 +108,7 @@ export const fetchStudents = (department, year, section) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -190,7 +190,7 @@ export const uploadMarks = (
     } catch (err) {
       dispatch({
         type: SET_ERRORS_HELPER,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };

@@ -80,7 +80,7 @@ export const adminLogin = (credentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -89,7 +89,7 @@ export const adminLogin = (credentials) => {
 export const adminGetAllSubjects = () => {
   return async (dispatch) => {
     try {
-      const { data } = await axios.get("/api/admin/getSubjects");
+      const { data } = await axios.post("/api/admin/getSubjects", {});
       dispatch(getSubjectsHelper(data));
     } catch (err) {
       alert("Error in fetching subjects");
@@ -108,7 +108,7 @@ export const adminAddFaculty = (facultyCredential) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -125,7 +125,7 @@ export const adminAddStudent = (studentCredential) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -143,7 +143,7 @@ export const adminAddSubject = (subjectCredential) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -153,7 +153,7 @@ export const adminAddAdmin = (adminCredentails) => {
   return async (dispatch) => {
     try {
       await axios.post(
-        "/api/admin/addStudent",
+        "/api/admin/addAdmin",
         adminCredentails
       );
       dispatch(adminAddAdminFlag(true));
@@ -161,7 +161,7 @@ export const adminAddAdmin = (adminCredentails) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -175,7 +175,7 @@ export const adminGetAllFaculty = (department) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -189,7 +189,7 @@ export const adminGetAllStudent = (credentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -203,7 +203,7 @@ export const adminGetAllSubject = (credentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };

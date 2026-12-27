@@ -442,10 +442,10 @@ exports.seedDemo = async (req,res) => {
   try {
     const password = await bcrypt.hash("Demo@123",10);
     const avatar={public_id:"demo",url:"https://www.gravatar.com/avatar/demo?s=200&d=mm"};
-    const upsert=async(Model,doc)=>{ let u=await Model.findOne({email:doc.email}); if(!u){u=await new Model(doc).save();} return u.registrationNumber; };
-    const admin=await upsert(Admin,{name:"Demo Admin",email:"demo.admin@campusvue.local",password,joiningYear:"2026",registrationNumber:"ADMDEMO2026",department:"C.S.E",avatar,contactNumber:9999999999});
-    const student=await upsert(Student,{name:"Demo Student",email:"demo.student@campusvue.local",password,year:1,fatherName:"Demo",registrationNumber:"STUDEMO2026",department:"C.S.E",section:"1",batch:"2026",avatar,studentMobileNumber:9999999998,fatherMobileNumber:9999999997});
-    const faculty=await upsert(Faculty,{name:"Demo Faculty",email:"demo.faculty@campusvue.local",password,designation:"Professor",department:"C.S.E",facultyMobileNumber:9999999996,avatar,registrationNumber:"FACDEMO2026",joiningYear:2026});
+    const upsert=async(Model,doc)=>{ let u=await Model.findOne({email:doc.email}); if(!u){u=await new Model(doc).save();} else { Object.assign(u,doc); await u.save(); } return u.registrationNumber; };
+    const admin=await upsert(Admin,{name:"Demo Admin",email:"demo.admin@campusvue.local",password,joiningYear:"2026",registrationNumber:"ADM2026DEMO1",department:"C.S.E",avatar,contactNumber:9999999999});
+    const student=await upsert(Student,{name:"Demo Student",email:"demo.student@campusvue.local",password,year:1,fatherName:"Demo",registrationNumber:"STU2026DEMO1",department:"C.S.E",section:"1",batch:"2026",avatar,studentMobileNumber:9999999998,fatherMobileNumber:9999999997});
+    const faculty=await upsert(Faculty,{name:"Demo Faculty",email:"demo.faculty@campusvue.local",password,designation:"Professor",department:"C.S.E",facultyMobileNumber:9999999996,avatar,registrationNumber:"FAC2026DEMO1",joiningYear:2026});
     res.json({success:true,password:"Demo@123",admin,student,faculty});
   } catch(err){ res.status(500).json({success:false,message:err.message}); }
 };

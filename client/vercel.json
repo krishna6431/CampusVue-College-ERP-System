@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://erp-backend-13gm.onrender.com/api/:path*"
+    }
+  ]
+}

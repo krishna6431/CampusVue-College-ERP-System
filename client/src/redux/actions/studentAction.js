@@ -102,7 +102,7 @@ export const studentLogin = (studentCredentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS_HELPER,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -119,7 +119,7 @@ export const studentUpdatePassword = (passwordData) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS_HELPER,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -159,7 +159,7 @@ export const getOTPStudent = (email) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };
@@ -173,7 +173,7 @@ export const submitOTPStudent = (credentials) => {
     } catch (err) {
       dispatch({
         type: SET_ERRORS,
-        payload: err.response.data,
+        payload: (err.response?.data || { message: err.message }),
       });
     }
   };

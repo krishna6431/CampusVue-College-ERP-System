@@ -14,11 +14,11 @@ dotenv.config({ path: "./config/config.env" });
 //Setup Middlewares
 const app = express();
 let server = http.createServer(app);
-let io = socket(server);
+let io = socket(server, { cors: { origin: "*" } });
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(fileUpload());
-app.use(cors());
+app.use(cors({ origin: "*" }));
 app.use(passport.initialize());
 require("./config/passport")(passport);
 
